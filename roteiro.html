@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SGSC · Portal de Roteiro e Defesa (Grupo 10 · CEUB 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-alt: #FAF9F6;
+    --ink: #1C1917;
+    --ink-muted: #57534E;
+    --ink-soft: #78716C;
+    --border: #E5E0D8;
+    --border-strong: #D2CBC0;
+    --accent: #7C1D2A;
+    --accent-soft: #F9EEF0;
+    --accent-border: #E6C5CA;
+    --diego: #7C1D2A;
+    --diego-bg: #F9EEF0;
+    --gabriel: #1E4E5F;
+    --gabriel-bg: #EDF5F7;
+    --enzo: #2F5D3A;
+    --enzo-bg: #EEF6F0;
+    --warn: #8A5316;
+    --warn-bg: #FDF5E8;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(28, 25, 23, 0.05), 0 8px 24px rgba(28, 25, 23, 0.04);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* Topbar (Google Sites style) */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-weight: 700;
+    font-size: 14.5px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    display: block;
+  }
+
+  .brand-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    display: block;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-muted);
+    font: 500 13.5px/1 'Inter', sans-serif;
+    padding: 9px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .nav-btn:hover {
+    background: var(--surface-alt);
+    color: var(--ink);
+  }
+
+  .nav-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+    font-weight: 600;
+  }
+
+  /* Main Container */
+  .site-main {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  .page-section {
+    display: none;
+    animation: fadeIn 0.18s ease;
+  }
+
+  .page-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Typography & Hero */
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 34px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--diego) 0%, var(--diego) 33.3%, var(--gabriel) 33.3%, var(--gabriel) 66.6%, var(--enzo) 66.6%, var(--enzo) 100%);
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+  }
+
+  h1.display-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(26px, 3.6vw, 38px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--ink-muted);
+    max-width: 780px;
+    margin-bottom: 20px;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .meta-row strong { color: var(--ink); }
+
+  /* Section Header */
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .sec-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+
+  .sec-sub {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  /* Grids & Cards */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Presenter Cards */
+  .presenter-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 4px solid var(--accent);
+  }
+
+  .presenter-card.p-diego { border-top-color: var(--diego); }
+  .presenter-card.p-gabriel { border-top-color: var(--gabriel); }
+  .presenter-card.p-enzo { border-top-color: var(--enzo); }
+
+  .p-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .p-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .tag-diego { background: var(--diego-bg); color: var(--diego); }
+  .tag-gabriel { background: var(--gabriel-bg); color: var(--gabriel); }
+  .tag-enzo { background: var(--enzo-bg); color: var(--enzo); }
+
+  .p-name {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .p-scope {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    flex: 1;
+  }
+
+  .progress-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--bg);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .fill-diego { background: var(--diego); }
+  .fill-gabriel { background: var(--gabriel); }
+  .fill-enzo { background: var(--enzo); }
+
+  /* Buttons */
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font: 600 13px/1 'Inter', sans-serif;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--surface-alt);
+    border-color: var(--ink-soft);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #631621;
+    border-color: #631621;
+  }
+
+  .btn-soft {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+  }
+
+  .btn-soft:hover:not(:disabled) {
+    background: #f2dde1;
+  }
+
+  /* Metrics Strip */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .metric-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .metric-val {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .metric-lbl {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  /* Timer Box */
+  .timer-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+
+  .timer-readout {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .timer-readout.overtime { color: var(--accent); }
+
+  .timer-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Filters & Search */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .pill-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font: 500 12.5px/1 'Inter', sans-serif;
+    padding: 8px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .pill:hover { border-color: var(--ink-soft); color: var(--ink); }
+  .pill.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  .search-input {
+    width: 100%;
+    max-width: 320px;
+    padding: 9px 13px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font: 400 13.5px 'Inter', sans-serif;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124, 29, 42, 0.1);
+  }
+
+  /* Master-Detail Roteiro Layout */
+  .roteiro-layout {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  .slide-list {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    max-height: 76vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+  }
+
+  .slide-item {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: background 0.12s ease;
+    font-family: inherit;
+  }
+
+  .slide-item:last-child { border-bottom: none; }
+  .slide-item:hover { background: var(--surface-alt); }
+  .slide-item.active {
+    background: var(--accent-soft);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .s-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 6px;
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .s-info { min-width: 0; flex: 1; }
+  .s-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .s-meta {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+
+  .s-check {
+    font-size: 13px;
+    color: #2F5D3A;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .slide-detail {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  .detail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .detail-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-top: 8px;
+  }
+
+  .detail-block {
+    margin-bottom: 20px;
+  }
+
+  .detail-block-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+
+  .speech-box {
+    background: var(--surface-alt);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  .decision-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .decision-list li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+
+  .decision-list li::before {
+    content: "•";
+    position: absolute;
+    left: 4px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .decision-list strong { color: var(--ink); }
+
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+  }
+
+  .term-chip {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+
+  .term-chip-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+
+  .term-chip-desc {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .handoff-box {
+    background: var(--warn-bg);
+    border: 1px solid #EAD2AA;
+    border-radius: var(--radius-sm);
+    padding: 12px 15px;
+    font-size: 13.5px;
+    color: #5C370B;
+  }
+
+  .handoff-box strong { color: #3D2306; }
+
+  .detail-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+
+  /* Glossary & Q&A Cards */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+  }
+
+  .glossary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .g-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .g-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .g-cat {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--ink-muted);
+  }
+
+  .g-full {
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .g-def {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .g-ex {
+    font-size: 12.5px;
+    color: var(--ink);
+    background: var(--surface-alt);
+    border-radius: 6px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+  }
+
+  /* Q&A Trainer & List */
+  .spotlight-card {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .qa-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .qa-trigger {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-family: inherit;
+  }
+
+  .qa-trigger:hover { background: var(--surface-alt); }
+
+  .qa-q {
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .qa-body {
+    padding: 0 20px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-alt);
+    display: none;
+  }
+
+  .qa-card.open .qa-body { display: block; }
+
+  .qa-ans {
+    padding-top: 14px;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .qa-ref {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+
+  /* Lookup Table */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  th {
+    text-align: left;
+    padding: 11px 14px;
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--ink);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .code-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 7px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+
+  .empty-state {
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  /* Rules List */
+  .pact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pact-item {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 13px 15px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .pact-item strong {
+    display: block;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  @media (max-width: 960px) {
+    .grid-3 { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .roteiro-layout { grid-template-columns: 1fr; }
+    .slide-list { max-height: 260px; }
+  }
+
+  @media (max-width: 640px) {
+    .grid-2, .pact-grid { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-card { padding: 22px 20px; }
+    .slide-detail { padding: 20px 18px; }
+    .search-input { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button type="button" class="brand" id="btnHome">
+      <span class="brand-mark">§</span>
+      <span>
+        <span class="brand-title">SGSC · Portal de Roteiro e Defesa</span>
+        <span class="brand-sub">Grupo 10 · ERS-SGSC-001 v2.1.0 · CEUB 2026</span>
+      </span>
+    </button>
+    <nav class="site-nav" aria-label="Navegação do portal">
+      <button type="button" class="nav-btn active" data-page="overview">Visão Geral</button>
+      <button type="button" class="nav-btn" data-page="roteiro">Roteiro (21 Slides)</button>
+      <button type="button" class="nav-btn" data-page="glossario">Glossário &amp; Siglas</button>
+      <button type="button" class="nav-btn" data-page="banca">Banca &amp; Perguntas</button>
+      <button type="button" class="nav-btn" data-page="consulta">Consulta de IDs</button>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main">
+
+  <!-- PAGE 1: VISÃO GERAL -->
+  <section class="page-section active" id="page-overview">
+    <div class="hero-card">
+      <span class="kicker">CEUB 2026 · Engenharia de Requisitos · Defesa Oral (21 Slides)</span>
+      <h1 class="display-title">Roteiro Interativo de Apresentação — SGSC</h1>
+      <p class="hero-desc">
+        Guia unificado de apresentação e arguição do <strong>Sistema de Gerenciamento de Serviços Cartoriais (SGSC)</strong> para o <strong>Ofício Registral de Dois Irmãos (RS)</strong>. Divisão rigorosa em 3 blocos de 7 slides, com explicação de cada nomenclatura, justificativa das decisões de projeto e banco de respostas para perguntas da banca.
+      </p>
+      <div class="meta-row">
+        <span><strong>Integrantes:</strong> Diego (01–07) · Gabriel (08–14) · Enzo (15–21)</span>
+        <span><strong>Professor:</strong> Leonardo Pol</span>
+        <span><strong>Especificação:</strong> ERS-SGSC-001 v2.1.0 (IEEE Std 830-1998)</span>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Divisão oficial dos integrantes</h2>
+        <p class="sec-sub">Cada integrante conduz exatamente 7 slides (~5 minutos cada · 15 minutos totais).</p>
+      </div>
+    </div>
+
+    <div class="grid-3" id="presenterCards"></div>
+
+    <div class="timer-box">
+      <div>
+        <div class="detail-block-title" style="margin-bottom:4px;">Cronômetro de ensaio</div>
+        <div class="timer-readout" id="timerDisplay">05:00</div>
+        <div class="sec-sub" id="timerStatus">Modo selecionado: 5 min por integrante (7 slides)</div>
+      </div>
+      <div class="timer-controls">
+        <button type="button" class="pill active" data-timer-min="5">5 min (1 integrante)</button>
+        <button type="button" class="pill" data-timer-min="15">15 min (Grupo todo)</button>
+        <button type="button" class="btn btn-primary" id="btnTimerToggle">Iniciar</button>
+        <button type="button" class="btn" id="btnTimerReset">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Números oficiais consolidados (falar igual nos 3 blocos)</h2>
+        <p class="sec-sub">Valores exatos do TCD final em ABNT e da especificação ERS-SGSC-001 v2.1.0.</p>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-tile"><div class="metric-val">40 h</div><div class="metric-lbl">7 etapas planejadas</div></div>
+      <div class="metric-tile"><div class="metric-val">40</div><div class="metric-lbl">Requisitos brutos (RB)</div></div>
+      <div class="metric-tile"><div class="metric-val">30 + 18</div><div class="metric-lbl">RF + RNF especificados</div></div>
+      <div class="metric-tile"><div class="metric-val">18</div><div class="metric-lbl">Regras de negócio (RN)</div></div>
+      <div class="metric-tile"><div class="metric-val">19 / 7</div><div class="metric-lbl">Casos de uso / Atores</div></div>
+      <div class="metric-tile"><div class="metric-val">60</div><div class="metric-lbl">Casos de teste (CT)</div></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head" style="margin-bottom:12px;">
+        <div>
+          <h2 class="sec-title" style="font-size:20px;">Pacto de uniformidade do Grupo 10</h2>
+          <p class="sec-sub">Regras combinadas para evitar contradições entre Diego, Gabriel e Enzo na hora da banca.</p>
+        </div>
+      </div>
+      <div class="pact-grid">
+        <div class="pact-item">
+          <strong>1. Acervo já informatizado</strong>
+          Nunca dizer que o cartório é "100% em papel". O Ofício de Dois Irmãos tem acervo praticamente informatizado; o SGSC resolve a gestão administrativa do atendimento, protocolo, filas, conferência e transparência ao cidadão.
+        </div>
+        <div class="pact-item">
+          <strong>2. Apoio administrativo, não ato registral</strong>
+          O SGSC organiza o fluxo interno e o portal do cidadão, mas não substitui livros registrais, lavratura ou fé pública do Oficial.
+        </div>
+        <div class="pact-item">
+          <strong>3. Contagem exata de atores (6 + 1 = 7)</strong>
+          São 6 perfis humanos (Cidadão/Cliente, Atendente, Escrevente, Conferente, Oficial/Gestor e Administrador) mais 1 ator externo (Serviço de notificações), somando 7 atores no Diagrama de Casos de Uso (Figura 2).
+        </div>
+        <div class="pact-item">
+          <strong>4. MoSCoW sempre consistente</strong>
+          Nos 30 RF: 27 Must, 2 Should (RF08 prioridades e RF13 notificações) e 1 Could (RF19 relatórios). Nos 18 RNF: 13 Must e 5 Should.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: ROTEIRO 21 SLIDES -->
+  <section class="page-section" id="page-roteiro">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Roteiro detalhado — Slides 01 a 21</h2>
+        <p class="sec-sub">Selecione um slide para ver a fala sugerida, justificativa de cada decisão, siglas e transição.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="pill-group" id="roteiroFilterPills">
+        <button type="button" class="pill active" data-presenter="all">Todos (21)</button>
+        <button type="button" class="pill" data-presenter="diego">Diego (01–07)</button>
+        <button type="button" class="pill" data-presenter="gabriel">Gabriel (08–14)</button>
+        <button type="button" class="pill" data-presenter="enzo">Enzo (15–21)</button>
+      </div>
+      <input type="search" class="search-input" id="roteiroSearch" placeholder="Buscar por slide, sigla ou assunto...">
+    </div>
+
+    <div class="roteiro-layout">
+      <div class="slide-list" id="slideList"></div>
+      <div class="slide-detail" id="slideDetail"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: GLOSSÁRIO & SIGLAS -->
+  <section class="page-section" id="page-glossario">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Glossário, Siglas e Nomenclaturas</h2>
+        <p class="sec-sub">Significado exato de cada sigla, prioridade MoSCoW, norma e termo cartorial usado no projeto.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="pill-group" id="glossaryFilterPills">
+        <button type="button" class="pill active" data-gcat="all">Todos</button>
+        <button type="button" class="pill" data-gcat="Siglas do Projeto">Siglas do Projeto</button>
+        <button type="button" class="pill" data-gcat="MoSCoW">MoSCoW</button>
+        <button type="button" class="pill" data-gcat="Normas e Padrões">Normas e Padrões</button>
+        <button type="button" class="pill" data-gcat="Domínio Cartorial">Domínio Cartorial</button>
+      </div>
+      <input type="search" class="search-input" id="glossarySearch" placeholder="Buscar sigla ou termo (ex.: RF, MoSCoW, LGPD)...">
+    </div>
+
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </section>
+
+  <!-- PAGE 4: BANCA & PERGUNTAS -->
+  <section class="page-section" id="page-banca">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Banca &amp; Perguntas Prováveis do Professor</h2>
+        <p class="sec-sub">Prepare respostas seguras com referência direta ao TCD. Use o sorteio para treinar arguição em grupo.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="btnRandomQA">Sortear pergunta da banca</button>
+    </div>
+
+    <div id="qaSpotlight"></div>
+
+    <div class="toolbar">
+      <div class="pill-group" id="qaFilterPills">
+        <button type="button" class="pill active" data-qcat="all">Todas (18)</button>
+        <button type="button" class="pill" data-qcat="Escopo e Domínio">Escopo e Domínio</button>
+        <button type="button" class="pill" data-qcat="Elicitação e MoSCoW">Elicitação e MoSCoW</button>
+        <button type="button" class="pill" data-qcat="Modelagem e Regras">Modelagem e Regras</button>
+        <button type="button" class="pill" data-qcat="Segurança, LGPD e Testes">Segurança, LGPD e Testes</button>
+        <button type="button" class="pill" data-qcat="Gestão e Conclusão">Gestão e Conclusão</button>
+      </div>
+      <input type="search" class="search-input" id="qaSearch" placeholder="Filtrar pergunta por palavra-chave...">
+    </div>
+
+    <div class="qa-list" id="qaList"></div>
+  </section>
+
+  <!-- PAGE 5: CONSULTA RÁPIDA DE IDS -->
+  <section class="page-section" id="page-consulta">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Consulta Rápida de IDs (102 itens rastreados)</h2>
+        <p class="sec-sub">Se o professor citar um código específico (ex.: RN15, UC08, RF19, RNF14, IU05), digite abaixo para localizar na hora.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="pill-group" id="lookupFilterPills">
+        <button type="button" class="pill active" data-ltype="all">Todos (102)</button>
+        <button type="button" class="pill" data-ltype="RF">RF (30)</button>
+        <button type="button" class="pill" data-ltype="RNF">RNF (18)</button>
+        <button type="button" class="pill" data-ltype="RN">RN (18)</button>
+        <button type="button" class="pill" data-ltype="UC">UC (19)</button>
+        <button type="button" class="pill" data-ltype="IU">IU (10)</button>
+        <button type="button" class="pill" data-ltype="CS">CS (7)</button>
+      </div>
+      <input type="search" class="search-input" id="lookupSearch" placeholder="Digite um código ou termo (ex.: RN15, UC04, backup)...">
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:90px;">Código</th>
+            <th style="width:120px;">Tipo / Grupo</th>
+            <th>Descrição oficial</th>
+            <th style="width:260px;">Rastreabilidade / Detalhe</th>
+          </tr>
+        </thead>
+        <tbody id="lookupTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(() => {
+  const PRESENTERS = {
+    diego: {
+      id: 'diego',
+      name: 'Diego da Silva Alves Ferreira',
+      short: 'Diego',
+      range: 'Slides 01 a 07',
+      slides: [1, 2, 3, 4, 5, 6, 7],
+      theme: 'Abertura, Diagnóstico e Planejamento',
+      desc: 'Contextualiza o Ofício Registral de Dois Irmãos (RS), apresenta o cronograma de 7 etapas (40h), o problema operacional, os objetivos, o recorte de escopo, os 7 atores e os 7 critérios de sucesso (CS01–CS07).',
+      tagClass: 'tag-diego',
+      cardClass: 'p-diego',
+      fillClass: 'fill-diego'
+    },
+    gabriel: {
+      id: 'gabriel',
+      name: 'Gabriel Lopes da Silva',
+      short: 'Gabriel',
+      range: 'Slides 08 a 14',
+      slides: [8, 9, 10, 11, 12, 13, 14],
+      theme: 'Elicitação e Análise (até UC04 e UC06)',
+      desc: 'Conduz a transição da elicitação (40 requisitos brutos RB01–RB40) para a análise orientada a objetos: método MoSCoW, máquina de estados com 10 estados, catálogo de 19 casos de uso e fluxo de registro/distribuição (UC04–UC06).',
+      tagClass: 'tag-gabriel',
+      cardClass: 'p-gabriel',
+      fillClass: 'fill-gabriel'
+    },
+    enzo: {
+      id: 'enzo',
+      name: 'Enzo Rodrigues Nascimento',
+      short: 'Enzo',
+      range: 'Slides 15 a 21',
+      slides: [15, 16, 17, 18, 19, 20, 21],
+      theme: 'Execução, Especificação, Validação e Conclusão',
+      desc: 'Fecha o fluxo operacional (UC07–UC09), apresenta os 30 RF, 18 RNF, 18 RN, os 5 diagramas UML 2.5.1 e 10 telas (IU01–IU10), a rastreabilidade com 60 casos de teste (CT01–CT60), o versionamento (v2.1.0) e a conclusão.',
+      tagClass: 'tag-enzo',
+      cardClass: 'p-enzo',
+      fillClass: 'fill-enzo'
+    }
+  };
+
+  const SLIDES_DATA = [
+    {
+      num: 1, presenter: 'diego', section: 'Abertura', title: 'Capa — Sistema de Gerenciamento de Serviços Cartoriais (SGSC)', duration: '35 s',
+      speech: 'Apresente o grupo (Diego, Gabriel e Enzo — Grupo 10), o professor Leonardo Pol e o título do trabalho: especificação de requisitos do SGSC para o Ofício Registral de Dois Irmãos (RS), consolidada no documento ERS-SGSC-001 versão 2.1.0 segundo a norma IEEE Std 830-1998.',
+      decisions: [
+        '<strong>Documento formal ERS-SGSC-001 v2.1.0:</strong> adotamos versionamento semântico para refletir a maturidade da especificação consolidada.',
+        '<strong>Escopo geográfico real do estudo de caso:</strong> Ofício Registral de Dois Irmãos (RS), com atuação em registro civil, imobiliário e protesto.'
+      ],
+      terms: [
+        { code: 'SGSC', desc: 'Sistema de Gerenciamento de Serviços Cartoriais — aplicação web de apoio administrativo.' },
+        { code: 'ERS-SGSC-001', desc: 'Identificador oficial da Especificação de Requisitos de Software do projeto.' },
+        { code: 'IEEE Std 830-1998', desc: 'Norma internacional adotada para estruturar e verificar a qualidade da especificação.' }
+      ],
+      transition: '“Para situar como construímos essa especificação do início ao fim, passo ao roteiro das sete etapas no Slide 2.”'
+    },
+    {
+      num: 2, presenter: 'diego', section: 'Roteiro', title: 'As sete etapas da Engenharia de Requisitos (40 horas planejadas)', duration: '40 s',
+      speech: 'Mostre que o trabalho seguiu integralmente o ciclo de Engenharia de Requisitos em 7 etapas encadeadas, totalizando 40 horas planejadas: Planejamento (4h), Elicitação (6h), Análise (8h), Especificação (10h), Validação (4h), Gerenciamento (4h) e Conclusão (4h).',
+      decisions: [
+        '<strong>Maior esforço em Análise (8h) e Especificação (10h):</strong> juntas somam 45% do cronograma porque concentram a modelagem UML 2.5.1 e a redação rastreável de todos os requisitos.',
+        '<strong>Roteiro em 3 blocos:</strong> sinalize à banca que você conduzirá até o Planejamento (Slide 7), Gabriel assumirá Elicitação e Análise (Slides 8–14) e Enzo fechará Especificação, Validação e Conclusão (Slides 15–21).'
+      ],
+      terms: [
+        { code: '40 h planejadas', desc: 'Carga horária distribuída entre as 7 etapas do TCD (4+6+8+10+4+4+4h).' },
+        { code: 'Entregável por etapa', desc: 'Cada fase produz insumos rastreáveis para a etapa seguinte, evitando saltos sem documentação.' }
+      ],
+      transition: '“Começando pela Etapa 1, vamos ao diagnóstico do problema atual no atendimento do cartório.”'
+    },
+    {
+      num: 3, presenter: 'diego', section: '1 · Introdução e diagnóstico', title: 'O problema no atendimento atual', duration: '45 s',
+      speech: 'Esclareça o ponto central do estudo de caso: o Ofício de Dois Irmãos já possui acervo praticamente informatizado, mas o gerenciamento operacional do atendimento ainda sofre com canais dispersos, ausência de protocolo único centralizado, controle manual de filas e prazos, retrabalho na conferência e falta de transparência online para o cidadão.',
+      decisions: [
+        '<strong>Não confundir acervo com fluxo administrativo:</strong> o problema não é digitalizar livros antigos, e sim governar o ciclo da solicitação do balcão até a entrega.',
+        '<strong>Dor dupla (interna e externa):</strong> internamente há sobrecarga e retrabalho; externamente o cidadão precisa telefonar ou voltar ao balcão para saber o andamento.'
+      ],
+      terms: [
+        { code: 'Acervo informatizado', desc: 'Condição real do Ofício no estudo de caso — direciona o SGSC para gestão de serviços.' },
+        { code: 'Retrabalho', desc: 'Reexecução de serviços por falta de checklist documental prévio ou conferência formal.' }
+      ],
+      transition: '“Diante desse diagnóstico, estruturamos os objetivos, os métodos e as normas técnicas no Slide 4.”'
+    },
+    {
+      num: 4, presenter: 'diego', section: '2 · Planejamento', title: 'Objetivos, métodos e ferramentas', duration: '45 s',
+      speech: 'Apresente o objetivo geral: especificar um sistema web de apoio administrativo que organize cadastro, protocolo único, filas, prazos, conferência, entrega e consulta online. Destaque os métodos adotados: análise documental, levantamento por perfil, brainstorming estruturado, priorização MoSCoW, modelagem UML 2.5.1 e rastreabilidade completa.',
+      decisions: [
+        '<strong>Base normativa sólida:</strong> IEEE Std 830-1998 para a ERS, OMG UML 2.5.1 para os cinco diagramas, LGPD (Lei nº 13.709/2018) para proteção de dados e W3C WCAG 2.2 AA para acessibilidade.',
+        '<strong>Aplicação web responsiva:</strong> dispensa instalação local nas estações do cartório e viabiliza o portal externo para o cidadão.'
+      ],
+      terms: [
+        { code: 'UML 2.5.1', desc: 'Linguagem padrão da OMG usada nos 5 diagramas comportamentais e estruturais do SGSC.' },
+        { code: 'LGPD', desc: 'Lei nº 13.709/2018 — orienta controle de acesso, minimização de dados e auditoria.' },
+        { code: 'WCAG 2.2 AA', desc: 'Diretrizes de acessibilidade web da W3C aplicadas às interfaces do SGSC (RNF14).' }
+      ],
+      transition: '“Para manter o projeto viável e aderente à legislação registral, definimos com rigor o que entra e o que fica fora do escopo.”'
+    },
+    {
+      num: 5, presenter: 'diego', section: '2 · Planejamento', title: 'Escopo do SGSC (Incluído vs. Excluído)', duration: '45 s',
+      speech: 'Deixe nítida a fronteira do sistema. Estão incluídos: cadastro de clientes, registro de solicitações com protocolo único, conferência documental, distribuição de tarefas, execução, conferência técnica, entrega, portal do cidadão, notificações, relatórios, auditoria e backups. Ficam fora: lavratura de atos registrais/notariais, substituição de livros oficiais, faturamento/emolumentos complexos e integração obrigatória com centrais externas.',
+      decisions: [
+        '<strong>Segurança jurídica no recorte:</strong> separar apoio administrativo de ato registral garante conformidade com a fé pública e normas da corregedoria.',
+        '<strong>Fronteira clara evita “scope creep”:</strong> qualquer demanda fora desse recorte só entra via controle formal de mudanças ou em trabalhos futuros.'
+      ],
+      terms: [
+        { code: 'Atos registrais', desc: 'Lavratura, averbação e registro em livros oficiais — permanecem sob responsabilidade jurídica do cartório, fora do SGSC.' },
+        { code: 'Recorte de escopo', desc: 'Delimitação explícita do que o sistema entrega para evitar ambiguidade contratual e técnica.' }
+      ],
+      transition: '“Com o escopo fechado, mapeamos quem interage com o sistema e qual a responsabilidade de cada perfil no Slide 6.”'
+    },
+    {
+      num: 6, presenter: 'diego', section: '2 · Planejamento', title: 'Partes interessadas e segregação de funções', duration: '45 s',
+      speech: 'Apresente os 6 perfis humanos — Cidadão/Cliente, Atendente, Escrevente, Conferente, Oficial/Gestor e Administrador — e lembre que, no Diagrama de Casos de Uso (Figura 2), soma-se o ator externo Serviço de notificações, totalizando 7 atores. Destaque a segregação de funções: quem executa (Escrevente) não aprova a própria conferência (Conferente), e quem gerencia TI (Administrador) não interfere nos atos administrativos do Oficial.',
+      decisions: [
+        '<strong>Segregação de funções:</strong> reduz falhas operacionais e reforça rastreabilidade e auditoria (RN03, RN05, RN15).',
+        '<strong>Ator externo explícito:</strong> modelar o Serviço de notificações como ator externo isola a dependência de e-mail/SMS do núcleo transacional.'
+      ],
+      terms: [
+        { code: '7 atores', desc: '6 perfis humanos (Cliente, Atendente, Escrevente, Conferente, Oficial, Administrador) + 1 sistema externo (Serviço de notificações).' },
+        { code: 'Segregação de funções', desc: 'Separação de papéis entre execução, conferência, gestão e administração técnica.' }
+      ],
+      transition: '“Para encerrar o planejamento, definimos no Slide 7 os sete critérios de sucesso que orientam toda a especificação.”'
+    },
+    {
+      num: 7, presenter: 'diego', section: '2 · Planejamento', title: 'Critérios de sucesso definidos (CS01 a CS07)', duration: '45 s',
+      speech: 'Feche o bloco de planejamento apresentando os 7 critérios de sucesso (CS01 a CS07): protocolos 100% únicos (CS01), redução do tempo médio (CS02) e do retrabalho (CS03), acompanhamento online pelo cliente (CS04), proteção de operações restritas por permissão (CS05), 100% dos requisitos associados a casos de teste (CS06) e meta de satisfação/usabilidade de 85% conforme RNF05 e WCAG 2.2 AA (CS07).',
+      decisions: [
+        '<strong>Metas verificáveis, não vagas:</strong> cada CS está ancorado em requisitos e casos de teste concretos (ex.: CS01 → RF04, RN01, CT04 e CT60).',
+        '<strong>Ponte para a Elicitação:</strong> esses critérios balizam quais necessidades precisam entrar com prioridade máxima.'
+      ],
+      terms: [
+        { code: 'CS01–CS07', desc: 'Critérios de Sucesso — indicadores que definem quando o SGSC cumpre seu propósito.' },
+        { code: 'RNF05 (85%)', desc: 'Meta de usabilidade: 85% dos usuários concluírem tarefas essenciais sem auxílio.' }
+      ],
+      transition: 'PASSAGEM DE BASTÃO (Diego → Gabriel): “Com o planejamento e os critérios de sucesso fechados, passo a palavra ao Gabriel, que vai apresentar como conduzimos a elicitação e a análise dos requisitos a partir do Slide 8.”'
+    },
+    {
+      num: 8, presenter: 'gabriel', section: '3 · Elicitação', title: 'Técnicas de elicitação aplicadas', duration: '40 s',
+      speech: 'Agradeça ao Diego e explique que a Etapa 3 (6 horas planejadas) combinou três técnicas complementares: análise documental do estudo de caso e da rotina do Ofício Registral, levantamento estruturado de necessidades por perfil operacional e brainstorming orientado a fluxos críticos e exceções.',
+      decisions: [
+        '<strong>Triangulação de técnicas:</strong> combinar documentos, visão por perfil e brainstorming evita lacunas — especialmente em regras de segurança, auditoria e exceções.',
+        '<strong>Foco no processo ponta a ponta:</strong> cobrimos desde a chegada do cidadão até arquivamento, cancelamento e backup.'
+      ],
+      terms: [
+        { code: 'Elicitação', desc: 'Etapa de descoberta e levantamento das necessidades reais junto ao domínio e às partes interessadas.' },
+        { code: 'Análise documental', desc: 'Estudo sistemático das normas, serviços e restrições descritas no estudo de caso do Ofício.' }
+      ],
+      transition: '“No Slide 9, detalhamos exatamente o que foi levantado sob a perspectiva de cada perfil operacional.”'
+    },
+    {
+      num: 9, presenter: 'gabriel', section: '3 · Elicitação', title: 'Necessidades levantadas por perfil operacional', duration: '45 s',
+      speech: 'Percorra rapidamente as necessidades dos seis perfis: o Cidadão quer consultar o andamento online sem ligar; o Atendente precisa de cadastro único, protocolo automático e checklist de documentos; o Escrevente exige fila clara e registro de pendências; o Conferente demanda parecer formal e devolução justificada; o Oficial quer indicadores, prazos e cancelamento controlado; o Administrador precisa de controle de acesso, auditoria protegida e backup/restauração.',
+      decisions: [
+        '<strong>Equilíbrio entre operação e governança:</strong> não olhamos apenas o balcão; incluímos segurança, continuidade (backup) e gestão desde a elicitação.',
+        '<strong>Origem rastreável:</strong> cada necessidade por perfil deu origem direta aos requisitos brutos RB01–RB40.'
+      ],
+      terms: [
+        { code: 'Perfil operacional', desc: 'Papel funcional exercido no cartório que determina telas, permissões e necessidades específicas.' },
+        { code: 'Checklist documental', desc: 'Verificação dos documentos exigidos antes de avançar o pedido, atacando diretamente o retrabalho (CS03).' }
+      ],
+      transition: '“Todas essas necessidades foram consolidadas em 40 requisitos brutos, apresentados no Slide 10.”'
+    },
+    {
+      num: 10, presenter: 'gabriel', section: '3 · Elicitação', title: '40 requisitos brutos (RB01 a RB40)', duration: '40 s',
+      speech: 'Explique que o resultado direto da elicitação foi o catálogo de 40 Requisitos Brutos (RB01 a RB40), organizados em faixas temáticas: cadastro e protocolo (RB01–RB06), distribuição e execução (RB07–RB12), portal e comunicação (RB13–RB16), conferência e entrega (RB17–RB22), gestão, segurança e auditoria (RB23–RB31) e qualidade, integridade e conformidade legal (RB32–RB40).',
+      decisions: [
+        '<strong>Preservar os RB como camada de origem:</strong> manter RB01–RB40 documentados permite rastrear de trás para frente por que cada RF ou RNF existe.',
+        '<strong>Sem filtro prematuro:</strong> na elicitação registramos a necessidade em linguagem de negócio antes de separar o que é funcional, não funcional ou regra.'
+      ],
+      terms: [
+        { code: 'RB01–RB40', desc: 'Requisitos Brutos — declarações iniciais da elicitação antes do refinamento técnico.' },
+        { code: 'Faixas temáticas', desc: 'Agrupamento lógico dos RB por etapa do serviço cartorial para facilitar a análise.' }
+      ],
+      transition: '“A partir do Slide 11 entramos na Etapa 4 — Análise — mostrando como transformamos esses 40 RB na especificação técnica.”'
+    },
+    {
+      num: 11, presenter: 'gabriel', section: '4 · Análise', title: 'Da necessidade bruta à especificação (4 passos)', duration: '45 s',
+      speech: 'Detalhe o método de 4 passos da Análise (8h): (1) Agrupar redundâncias dos 40 RB; (2) Classificar rigorosamente em 30 RF, 18 RNF e 18 RN; (3) Priorizar com o método MoSCoW (Must, Should, Could, Won’t) combinando impacto operacional e conformidade legal; e (4) Modelar o comportamento e a estrutura em UML 2.5.1.',
+      decisions: [
+        '<strong>Por que 40 RB viraram 30 RF + 18 RNF + 18 RN:</strong> alguns RB abrangiam múltiplos requisitos e, na revisão de consistência, adicionamos 5 RF de consolidação (RF26–RF30) e 3 RNF de segurança (RNF16–RNF18) para fechar brechas de ciclo de vida e MFA.',
+        '<strong>Prioridade legal prevalece no MoSCoW:</strong> qualquer item ligado à LGPD, integridade ou conferência obrigatória entra como Must.'
+      ],
+      terms: [
+        { code: 'MoSCoW', desc: 'Técnica de priorização: Must (Essencial), Should (Importante), Could (Desejável), Won’t (Fora desta versão).' },
+        { code: 'RF26–RF30', desc: 'Requisitos de consolidação (ativação, recuperação de senha, cancelamento, versionamento de serviço e regularização).' }
+      ],
+      transition: '“Para garantir que nenhum pedido fique perdido no meio do caminho, modelamos o ciclo de vida completo no Slide 12.”'
+    },
+    {
+      num: 12, presenter: 'gabriel', section: '4 · Análise', title: 'Ciclo de vida de uma solicitação (10 estados)', duration: '50 s',
+      speech: 'Percorra a Máquina de Estados (Figura 5) com os 10 estados formais: Registrada → Em fila → Em execução, podendo desviar para Pendente (e retornar após regularização) ou seguir para Aguardando conferência → Em conferência. Se reprovada, vai para Devolvida para correção (com justificativa obrigatória pela RN16); se aprovada (ou dispensada), vai para Pronta para retirada → Encerrada. Pedidos elegíveis podem ser encerrados como Cancelada mediante justificativa e autorização do Oficial (RN14).',
+      decisions: [
+        '<strong>Estados terminais irreversíveis:</strong> Encerrada e Cancelada não aceitam edição nem retorno, garantindo integridade histórica (RN10, RN11).',
+        '<strong>Trava contra entrega indevida:</strong> um pedido que exige conferência nunca pula direto de Em execução para Pronta para retirada (RN05).'
+      ],
+      terms: [
+        { code: 'Figura 5 (Estados)', desc: 'Diagrama de Máquina de Estados UML 2.5.1 com exatamente 10 estados válidos.' },
+        { code: 'RN05 / RN10 / RN14', desc: 'Regras que bloqueiam liberação sem conferência, encerramento sem entrega e cancelamento sem justificativa.' }
+      ],
+      transition: '“Essas transições de estado são acionadas pelos 19 Casos de Uso, organizados em catálogo no Slide 13.”'
+    },
+    {
+      num: 13, presenter: 'gabriel', section: '4 · Análise', title: 'Catálogo dos 19 casos de uso (UC01 a UC19)', duration: '45 s',
+      speech: 'Apresente a visão panorâmica dos 19 casos de uso agrupados em 4 blocos: Acesso e conta (UC01, UC15, UC16), Solicitação (UC02–UC05, UC17), Operação (UC06–UC09, UC14, UC19) e Gestão e TI (UC10–UC13, UC18). Destaque a relação «include» entre UC04 (Registrar solicitação) e UC05 (Gerar protocolo), garantindo atomicidade na geração do protocolo.',
+      decisions: [
+        '<strong>Separação clara por ator:</strong> cada UC tem ator principal definido, respeitando a matriz de permissões (RN03).',
+        '<strong>Cobertura de fluxos alternativos:</strong> casos como UC15 (ativar conta), UC16 (recuperar senha), UC17 (cancelar) e UC19 (regularizar pendência) evitam “buracos” no uso real.'
+      ],
+      terms: [
+        { code: 'UC01–UC19', desc: 'Casos de Uso (Use Cases) — unidades completas de interação entre ator e SGSC.' },
+        { code: 'Relação «include»', desc: 'Indica que UC05 (Gerar protocolo) é executado obrigatoriamente dentro da mesma transação de UC04.' }
+      ],
+      transition: '“No Slide 14, abrimos o detalhe operacional da entrada e distribuição: UC04 e UC06.”'
+    },
+    {
+      num: 14, presenter: 'gabriel', section: '4 · Análise', title: 'UC04 e UC06: registrar e distribuir solicitações', duration: '45 s',
+      speech: 'Detalhe o início do fluxo principal: no UC04, o Atendente seleciona cliente e tipo de serviço, confere documentos exigidos (RF05) e salva a solicitação — disparando automaticamente o UC05 para gerar o protocolo único e irrepetível na mesma transação (RN01, RNF12). Em seguida, no UC06, o Oficial visualiza a fila, considera prazos e prioridades (RN08) e atribui formalmente a tarefa a um Escrevente (RN15).',
+      decisions: [
+        '<strong>Transação atômica no protocolo:</strong> se ocorrer falha no banco ou colisão, a transação é revertida — nunca existe solicitação sem protocolo nem protocolo duplicado.',
+        '<strong>Atribuição formal obrigatória (RN15):</strong> impede que dois escreventes trabalhem no mesmo pedido ou que alguém execute sem registro de responsabilidade.'
+      ],
+      terms: [
+        { code: 'UC04 / UC05', desc: 'Registrar solicitação (Atendente) incluindo Gerar protocolo único na mesma transação.' },
+        { code: 'UC06 / RN15', desc: 'Distribuir tarefas (Oficial) garantindo atribuição formal antes da execução.' }
+      ],
+      transition: 'PASSAGEM DE BASTÃO (Gabriel → Enzo): “Com o pedido protocolado e atribuído ao escrevente, passo a palavra ao Enzo, que continua o fluxo operacional no Slide 15 e apresenta toda a especificação, validação e conclusão.”'
+    },
+    {
+      num: 15, presenter: 'enzo', section: '4 · Análise', title: 'UC07, UC08 e UC09: executar, conferir e entregar', duration: '50 s',
+      speech: 'Agradeça ao Gabriel e conclua o fluxo operacional: no UC07, o Escrevente atribuído executa o serviço, podendo registrar pendência justificada (RN09/UC19) ou encaminhar à conferência (RF14). No UC08, o Conferente analisa e registra parecer com responsável e data (RF15) — aprovando ou devolvendo para correção com justificativa obrigatória (RN06, RN16). Por fim, no UC09, o Atendente confirma a liberação, registra recebedor/despacho e encerra a solicitação (RN10), enquanto o UC14 notifica o cliente sem expor dados sensíveis.',
+      decisions: [
+        '<strong>Dupla barreira de qualidade:</strong> conferência obrigatória para serviços configurados + bloqueio de entrega sem aprovação (RN05).',
+        '<strong>Notificações seguras (UC14 / RNF04):</strong> o aviso ao cidadão informa mudança de situação ou disponibilidade, sem incluir dados pessoais sensíveis na mensagem.'
+      ],
+      terms: [
+        { code: 'UC07 / UC08 / UC09', desc: 'Tríade final do serviço: Executar (Escrevente), Conferir (Conferente) e Entregar/Encerrar (Atendente).' },
+        { code: 'RN16', desc: 'Toda reprovação na conferência exige justificativa registrada para orientar a correção.' }
+      ],
+      transition: '“Entrando agora na Etapa 5 — Especificação — vamos aos 30 Requisitos Funcionais no Slide 16.”'
+    },
+    {
+      num: 16, presenter: 'enzo', section: '5 · Especificação', title: '30 requisitos funcionais (RF01 a RF30)', duration: '45 s',
+      speech: 'Apresente a organização dos 30 Requisitos Funcionais em 6 grupos coerentes: Cadastro e protocolo (RF01–RF05), Distribuição e execução (RF06–RF11), Portal e histórico (RF12, RF13, RF25), Conferência e entrega (RF14–RF18), Gestão, segurança e continuidade (RF19–RF24) e Consolidação do ciclo de vida (RF26–RF30). Destaque a priorização MoSCoW: 27 Must, 2 Should (RF08 prioridades e RF13 notificações) e 1 Could (RF19 relatórios gerenciais).',
+      decisions: [
+        '<strong>Por que RF19 (relatórios) é Could:</strong> o cartório consegue operar todo o ciclo do cidadão sem dashboards avançados na primeira entrega; já cadastro, protocolo, conferência e segurança são Must.',
+        '<strong>100% de rastreabilidade:</strong> cada RF nasce de um RB ou revisão formal, aponta para um UC e termina em um caso de teste (CT01–CT30).'
+      ],
+      terms: [
+        { code: '27 Must · 2 Should · 1 Could', desc: 'Distribuição oficial MoSCoW dos 30 RF (Should: RF08 e RF13; Could: RF19).' },
+        { code: 'CT01–CT30', desc: 'Faixa de casos de teste que valida individualmente cada um dos 30 requisitos funcionais.' }
+      ],
+      transition: '“Além do que o sistema faz, especificamos com metas mensuráveis como ele deve operar: os 18 Requisitos Não Funcionais no Slide 17.”'
+    },
+    {
+      num: 17, presenter: 'enzo', section: '5 · Especificação', title: '18 requisitos não funcionais (RNF01 a RNF18)', duration: '45 s',
+      speech: 'Destaque que os 18 RNF (13 Must e 5 Should) foram redigidos de forma objetiva e verificável — nunca genérica. Cite os pilares: Segurança e LGPD (HTTPS RNF01, hash+salt RNF02, autorização no servidor RNF03, conformidade LGPD RNF04, logs imutáveis RNF13, MFA para contas privilegiadas RNF16, tokens de uso único RNF18), Desempenho e Disponibilidade (95% das consultas em até 2 s com 50 usuários simultâneos RNF07; 99,5% de disponibilidade RNF08), Continuidade (backup até 24 h RNF09, RTO de 4 h RNF10, backup criptografado RNF17) e Usabilidade/Acessibilidade (85% sem auxílio RNF05; WCAG 2.2 AA RNF14).',
+      decisions: [
+        '<strong>Zero adjetivos vagos:</strong> em vez de “sistema rápido e seguro”, definimos números auditáveis (2 s, 50 usuários, 99,5%, 24 h, 4 h, 85%, WCAG 2.2 AA).',
+        '<strong>Autorização sempre no servidor (RNF03):</strong> nunca confiar apenas em ocultação de botões na interface.'
+      ],
+      terms: [
+        { code: 'RTO 4 h / RPO 24 h', desc: 'Metas de continuidade: restauração em até 4 h (RNF10) e backup periódico máximo de 24 h (RNF09).' },
+        { code: 'MFA (RNF16)', desc: 'Autenticação multifator obrigatória para perfis privilegiados (Administrador e Oficial).' }
+      ],
+      transition: '“Para governar a lógica institucional do cartório acima da tecnologia, formalizamos 18 Regras de Negócio no Slide 18.”'
+    },
+    {
+      num: 18, presenter: 'enzo', section: '5 · Especificação', title: '18 regras de negócio (RN01 a RN18)', duration: '45 s',
+      speech: 'Explique que as 18 Regras de Negócio traduzem políticas jurídicas e operacionais em restrições invioláveis: protocolo único e não reutilizável (RN01), acesso restrito (RN03) e isolamento do cliente aos próprios pedidos (RN04), conferência aprovada antes da entrega (RN05) e reprovação justificada (RN06, RN16), execução apenas com atribuição formal (RN15), pendência justificada (RN09), histórico imutável com data/hora/responsável (RN07, RN11) e versionamento de tipos de serviço preservando condições históricas (RN18).',
+      decisions: [
+        '<strong>RN18 (versionamento de serviço):</strong> se o cartório alterar prazo ou exigência de conferência de um serviço, solicitações já abertas mantêm as regras vigentes no momento do protocolo.',
+        '<strong>Separação entre RF e RN:</strong> o RF descreve a ação; a RN impõe a restrição que o sistema nunca pode violar.'
+      ],
+      terms: [
+        { code: 'RN01–RN18', desc: 'Regras de Negócio agrupadas em Protocolo, Acesso, Conferência, Execução, Histórico e Ciclo de vida.' },
+        { code: 'RN18', desc: 'Garante segurança jurídica preservando prazos e regras históricas em pedidos já protocolados.' }
+      ],
+      transition: '“No Slide 19, mostramos como toda essa especificação foi materializada nos modelos UML 2.5.1 e nas 10 interfaces de usuário.”'
+    },
+    {
+      num: 19, presenter: 'enzo', section: '5 · Especificação', title: 'Modelos UML 2.5.1 e 10 interfaces (IU01 a IU10)', duration: '45 s',
+      speech: 'Apresente os cinco artefatos visuais UML 2.5.1 presentes no TCD: Figura 1 (Diagrama de Atividades — fluxo ponta a ponta), Figura 2 (Diagrama de Casos de Uso — 7 atores e 19 UCs), Figura 3 (Diagrama de Classes — 16 classes de domínio), Figura 4 (Diagrama de Sequência — interação entre camadas no registro e protocolo) e Figura 5 (Máquina de Estados — 10 estados). Complemente com as 10 interfaces especificadas (IU01 Login até IU10 Administração), cada uma ligada aos seus UCs e perfis.',
+      decisions: [
+        '<strong>Cobertura estrutural e comportamental:</strong> os 5 diagramas se validam mutuamente — toda classe da Figura 3 sustenta os fluxos das Figuras 1, 2, 4 e 5.',
+        '<strong>Interface orientada a perfil (IU01–IU10):</strong> cada usuário enxerga apenas as telas da sua atribuição (ex.: IU09 é exclusiva do portal do cidadão; IU10 é da Administração).'
+      ],
+      terms: [
+        { code: '16 classes (Fig. 3)', desc: 'Modelo de domínio orientado a objetos com entidades, atributos e multiplicidades do SGSC.' },
+        { code: 'IU01–IU10', desc: 'Catálogo das 10 Interfaces de Usuário que estruturam a navegação web do sistema.' }
+      ],
+      transition: '“No Slide 20, mostramos como validamos a coerência da especificação e gerenciamos sua evolução até a versão 2.1.0.”'
+    },
+    {
+      num: 20, presenter: 'enzo', section: '6 · Validação e Gerenciamento', title: 'Revisão, rastreabilidade e controle de versões', duration: '45 s',
+      speech: 'Apresente a Etapa 6 (Validação e Gerenciamento): revisão estruturada de consistência conforme critérios da IEEE Std 830-1998 (completude, consistência, verificabilidade e rastreabilidade), matriz bidirecional ligando cada RB a RF/RNF/RN, UC, IU e aos 60 casos de teste planejados (CT01–CT30 para RF, CT31–CT48 para RNF e CT49–CT60 para RN), além do histórico de versões de 0.1.0 até a baseline final 2.1.0.',
+      decisions: [
+        '<strong>100% de cobertura de teste planejada (CS06):</strong> nenhum requisito ficou órfão — todos os 30 RF, 18 RNF e 18 RN têm critério objetivo de aceitação em CT01–CT60.',
+        '<strong>Controle formal de mudanças:</strong> qualquer alteração futura exige análise de impacto na matriz de rastreabilidade antes de incrementar a versão.'
+      ],
+      terms: [
+        { code: 'CT01–CT60', desc: '60 Casos de Teste planejados: CT01–30 (RF), CT31–48 (RNF) e CT49–60 (RN).' },
+        { code: 'Baseline v2.1.0', desc: 'Versão consolidada e aprovada do documento ERS-SGSC-001 após ciclos de revisão.' }
+      ],
+      transition: '“Por fim, fecho nossa apresentação no Slide 21 com a síntese dos resultados e os próximos passos.”'
+    },
+    {
+      num: 21, presenter: 'enzo', section: '7 · Conclusão', title: 'Síntese dos resultados e trabalhos futuros', duration: '45 s',
+      speech: 'Conclua reafirmando que o grupo entregou uma especificação completa, coerente e pronta para orientar desenvolvimento e homologação: ERS-SGSC-001 v2.1.0, em conformidade com IEEE Std 830-1998, UML 2.5.1, LGPD e WCAG 2.2 AA, cobrindo 30 RF, 18 RNF, 18 RN, 19 UC, 10 IU e 60 CT. Aponte os trabalhos futuros naturais: prototipação navegável, implementação do MVP priorizando os requisitos Must, execução da suíte CT01–CT60 em ambiente de homologação com o Ofício e, posteriormente, integração opcional com centrais registrais.',
+      decisions: [
+        '<strong>Fechamento propositivo:</strong> encerra com o valor entregue hoje (especificação pronta para construir) e o roadmap lógico da próxima fase (implementação e homologação).',
+        '<strong>Abertura para a banca:</strong> agradeça ao Prof. Leonardo Pol em nome do Grupo 10 e coloque os três integrantes à disposição para perguntas.'
+      ],
+      terms: [
+        { code: 'MVP (Must)', desc: 'Primeira entrega priorizando os 27 RF Must e 13 RNF Must antes de expandir para Should/Could.' },
+        { code: 'Homologação', desc: 'Etapa seguinte de validação em ambiente de testes com a execução dos 60 casos de teste (CT01–CT60).' }
+      ],
+      transition: 'ENCERRAMENTO: “Em nome do Diego, do Gabriel e de mim, agradecemos a atenção, professor Leonardo. Ficamos à disposição para as perguntas da banca.”'
+    }
+  ];
+
+  const GLOSSARY_DATA = [
+    { code: 'RB', full: 'Requisito Bruto (RB01–RB40)', cat: 'Siglas do Projeto', def: 'Necessidade levantada na etapa de elicitação, ainda em linguagem de negócio, antes de ser agrupada e classificada.', ex: 'Ex.: RB04 (“gerar número único ao abrir pedido”) originou o RF04 e a RN01.' },
+    { code: 'RF', full: 'Requisito Funcional (RF01–RF30)', cat: 'Siglas do Projeto', def: 'Descreve o que o sistema deve fazer: funcionalidades, serviços, operações e fluxos visíveis aos usuários.', ex: 'Ex.: RF04 — Gerar protocolo único automaticamente ao registrar solicitação.' },
+    { code: 'RNF', full: 'Requisito Não Funcional (RNF01–RNF18)', cat: 'Siglas do Projeto', def: 'Define atributos de qualidade e restrições técnicas mensuráveis: segurança, desempenho, disponibilidade, usabilidade, LGPD e continuidade.', ex: 'Ex.: RNF07 — Responder a 95% das consultas comuns em até 2 s sob 50 usuários simultâneos.' },
+    { code: 'RN', full: 'Regra de Negócio (RN01–RN18)', cat: 'Siglas do Projeto', def: 'Norma institucional, jurídica ou operacional do cartório que restringe e governa como as operações podem ocorrer.', ex: 'Ex.: RN15 — A execução de um serviço exige atribuição formal prévia.' },
+    { code: 'UC', full: 'Caso de Uso / Use Case (UC01–UC19)', cat: 'Siglas do Projeto', def: 'Sequência estruturada de interações entre um ator e o SGSC para atingir um objetivo completo de negócio.', ex: 'Ex.: UC08 — Conferir serviço (ator Conferente: aprovar ou devolver com justificativa).' },
+    { code: 'IU', full: 'Interface de Usuário (IU01–IU10)', cat: 'Siglas do Projeto', def: 'Tela ou painel web previsto para que cada perfil opere suas funcionalidades com acesso controlado.', ex: 'Ex.: IU05 (Painel de tarefas do Oficial) e IU09 (Portal do Cidadão).' },
+    { code: 'CT', full: 'Caso de Teste (CT01–CT60)', cat: 'Siglas do Projeto', def: 'Cenário de verificação com pré-condição, passos e resultado esperado para comprovar o atendimento de um RF, RNF ou RN.', ex: 'Ex.: CT01–CT30 validam RF; CT31–CT48 validam RNF; CT49–CT60 validam RN.' },
+    { code: 'CS', full: 'Critério de Sucesso (CS01–CS07)', cat: 'Siglas do Projeto', def: 'Indicador estratégico definido no planejamento para medir se o sistema resolveu os problemas diagnosticados.', ex: 'Ex.: CS01 — Protocolos 100% únicos; CS06 — 100% dos requisitos associados a casos de teste.' },
+    { code: 'ERS', full: 'Especificação de Requisitos de Software', cat: 'Siglas do Projeto', def: 'Documento formal (ERS-SGSC-001 v2.1.0) que consolida escopo, requisitos, regras, modelos e rastreabilidade do sistema.', ex: 'Base contratual e técnica que orienta a equipe de desenvolvimento e testes.' },
+    { code: 'Must', full: 'Essencial / Obrigatório (MoSCoW)', cat: 'MoSCoW', def: 'Requisito indispensável: sem ele o sistema não opera, perde segurança jurídica ou descumpre a lei.', ex: 'No SGSC: 27 dos 30 RF e 13 dos 18 RNF são Must (ex.: RF04 protocolo, RNF04 LGPD).' },
+    { code: 'Should', full: 'Importante / Recomendado (MoSCoW)', cat: 'MoSCoW', def: 'Requisito de alto valor operacional, mas que não inviabiliza o funcionamento mínimo se entregue na sequência.', ex: 'No SGSC: RF08 (prioridades), RF13 (notificações) e 5 RNF (usabilidade/desempenho/manutenção).' },
+    { code: 'Could', full: 'Desejável / Complementar (MoSCoW)', cat: 'MoSCoW', def: 'Funcionalidade útil que agrega valor gerencial, mas pode ser postergada sem impactar a operação diária.', ex: 'No SGSC: apenas o RF19 (relatórios e indicadores de produtividade).' },
+    { code: 'Won’t', full: 'Fora desta versão (MoSCoW)', cat: 'MoSCoW', def: 'Item deliberadamente excluído do escopo atual para manter foco e viabilidade, registrado para futuras versões.', ex: 'No SGSC: lavratura de atos registrais e integração obrigatória com centrais externas.' },
+    { code: 'IEEE Std 830-1998', full: 'Norma IEEE para Especificação de Requisitos', cat: 'Normas e Padrões', def: 'Padrão internacional que define estrutura e atributos de qualidade de uma ERS: corretude, não ambiguidade, completude, consistência, verificabilidade e rastreabilidade.', ex: 'Usada como espinha dorsal do documento ERS-SGSC-001.' },
+    { code: 'UML 2.5.1', full: 'Unified Modeling Language (OMG, 2017)', cat: 'Normas e Padrões', def: 'Linguagem padrão de modelagem orientada a objetos utilizada nos 5 diagramas do SGSC.', ex: 'Atividades (Fig. 1), Casos de Uso (Fig. 2), Classes (Fig. 3), Sequência (Fig. 4) e Estados (Fig. 5).' },
+    { code: 'LGPD', full: 'Lei Geral de Proteção de Dados (Lei nº 13.709/2018)', cat: 'Normas e Padrões', def: 'Legislação brasileira que regula o tratamento de dados pessoais, exigindo finalidade definida, minimização, segurança e controle de acesso.', ex: 'Refletida em RNF04, RN04 (cliente só vê próprios pedidos) e UC14 (notificação sem dados sensíveis).' },
+    { code: 'WCAG 2.2 AA', full: 'Web Content Accessibility Guidelines (W3C, 2023)', cat: 'Normas e Padrões', def: 'Padrão internacional de acessibilidade web nível AA (contraste, navegação por teclado, legibilidade e leitores de tela).', ex: 'Exigido no RNF14 para garantir acesso inclusivo a cidadãos e funcionários.' },
+    { code: 'Ofício Registral', full: 'Ofício Registral de Dois Irmãos (RS)', cat: 'Domínio Cartorial', def: 'Serventia extrajudicial do estudo de caso que reúne serviços de registro civil, registro de imóveis e protesto de títulos.', ex: 'Possui acervo praticamente informatizado e demanda organização do fluxo de atendimento.' },
+    { code: 'Atos Registrais', full: 'Lavratura, registro e averbação oficial', cat: 'Domínio Cartorial', def: 'Atividades dotadas de fé pública realizadas nos livros oficiais do cartório sob responsabilidade legal do Oficial.', ex: 'Fora do escopo do SGSC — o sistema atua exclusivamente no apoio administrativo.' },
+    { code: 'Segregação de Funções', full: 'Separação de papéis críticos no fluxo', cat: 'Domínio Cartorial', def: 'Princípio de governança pelo qual quem executa uma tarefa (Escrevente) não é o mesmo perfil que a confere (Conferente) nem quem administra a infraestrutura (Administrador).', ex: 'Reduz erros, fraudes e conflitos de interesse (RN03, RN05, RN15).' },
+    { code: 'Protocolo Único', full: 'Identificador imutável e não reutilizável', cat: 'Domínio Cartorial', def: 'Número exclusivo gerado automaticamente pelo sistema no registro da solicitação, mantido para sempre no histórico.', ex: 'Garantido por RF04, UC05, RN01 e RNF12 (transação atômica).' },
+    { code: 'Rastreabilidade', full: 'Rastreabilidade bidirecional de requisitos', cat: 'Normas e Padrões', def: 'Capacidade de navegar da origem (RB) até o teste (CT) e do teste de volta à origem, permitindo medir impacto de qualquer mudança.', ex: 'Ex.: RB04 → RF04 → UC05 → IU04 → RN01 → CT04/CT60.' }
+  ];
+
+  const QA_DATA = [
+    {
+      id: 1, cat: 'Escopo e Domínio', who: 'Diego',
+      q: 'Se o acervo do cartório já é praticamente informatizado, por que desenvolver o SGSC?',
+      a: 'Porque informatizar livros registrais não resolve a gestão operacional do atendimento. O estudo de caso aponta canais dispersos, falta de protocolo único centralizado, controle manual de filas e prazos, retrabalho na conferência e ausência de consulta online pelo cidadão. O SGSC ataca exatamente essa camada administrativa.',
+      ref: 'Seção 1 · Diagnóstico · CS01–CS04'
+    },
+    {
+      id: 2, cat: 'Escopo e Domínio', who: 'Diego',
+      q: 'Por que vocês deixaram a lavratura de atos registrais e a integração com centrais externas fora do escopo?',
+      a: 'Porque atos registrais envolvem fé pública, livros oficiais e normas específicas da Corregedoria que já são tratados pelo sistema registral da serventia. Manter o SGSC focado no apoio administrativo garante segurança jurídica, viabilidade de entrega e escopo bem delimitado, deixando integrações externas para evolução futura.',
+      ref: 'Seção 2.3 · Escopo · Conclusão'
+    },
+    {
+      id: 3, cat: 'Escopo e Domínio', who: 'Diego',
+      q: 'Por que são 7 atores no Diagrama de Casos de Uso se existem 6 perfis de usuários?',
+      a: 'Porque temos 6 perfis humanos (Cidadão/Cliente, Atendente, Escrevente, Conferente, Oficial/Gestor e Administrador) e 1 ator externo de sistema, o Serviço de notificações, responsável por disparar os avisos do UC14 sem acoplar o envio ao núcleo transacional.',
+      ref: 'Slide 06 · Figura 2 · UC14'
+    },
+    {
+      id: 4, cat: 'Elicitação e MoSCoW', who: 'Gabriel',
+      q: 'Como 40 requisitos brutos (RB01–RB40) se transformaram em 30 RF, 18 RNF e 18 RN?',
+      a: 'Na etapa de Análise agrupamos redundâncias, desdobramos necessidades compostas em requisitos atômicos e separamos o que é comportamento (RF), qualidade/restrição técnica (RNF) e política de negócio (RN). Na revisão de consistência também incluímos RF26–RF30 e RNF16–RNF18 para fechar lacunas de conta, cancelamento, MFA e tokens.',
+      ref: 'Seção 4 · Quadros 6, 7, 8 e 9'
+    },
+    {
+      id: 5, cat: 'Elicitação e MoSCoW', who: 'Gabriel',
+      q: 'Qual foi o critério para classificar RF08, RF13 como Should e apenas RF19 como Could?',
+      a: 'Aplicamos MoSCoW combinando impacto na operação diária e obrigatoriedade legal. Tudo que envolve cadastro, protocolo, conferência, entrega, LGPD e segurança entrou como Must (27 RF e 13 RNF). Gestão de prioridades (RF08) e notificações automáticas (RF13) agregam agilidade sem travar a operação básica (Should), e relatórios gerenciais (RF19) são complementares (Could).',
+      ref: 'Seção 4 · Slide 11 · Slide 16'
+    },
+    {
+      id: 6, cat: 'Elicitação e MoSCoW', who: 'Gabriel',
+      q: 'Qual a diferença prática entre Requisito Funcional (RF) e Regra de Negócio (RN)?',
+      a: 'O RF define uma funcionalidade que o sistema executa (por exemplo, RF04: gerar protocolo automaticamente). A RN define a restrição institucional que governa essa funcionalidade (por exemplo, RN01: o protocolo deve ser único e jamais reutilizado, mesmo após cancelamento).',
+      ref: 'RF04 · RN01 · Quadros 7 e 9'
+    },
+    {
+      id: 7, cat: 'Modelagem e Regras', who: 'Gabriel',
+      q: 'Por que UC05 (Gerar protocolo) é uma relação «include» de UC04 e não um caso de uso independente acionado pelo atendente?',
+      a: 'Para garantir atomicidade transacional (RNF12): nenhuma solicitação pode existir sem protocolo único, e nenhum protocolo pode ser gerado avulso sem solicitação vinculada a cliente e tipo de serviço (RN01 e RN02). Se houver falha no banco, toda a transação é revertida.',
+      ref: 'UC04 · UC05 · RN01 · RN02 · RNF12'
+    },
+    {
+      id: 8, cat: 'Modelagem e Regras', who: 'Gabriel',
+      q: 'O que impede um escrevente de começar a executar uma solicitação que não foi atribuída a ele?',
+      a: 'A Regra de Negócio RN15 exige atribuição formal prévia pelo Oficial no UC06. No UC07, o sistema valida no servidor (RNF03) se o escrevente logado é o responsável atribuído; caso contrário, bloqueia a execução e impede conflito de edição.',
+      ref: 'UC06 · UC07 · RN15 · RNF03'
+    },
+    {
+      id: 9, cat: 'Modelagem e Regras', who: 'Enzo',
+      q: 'Como o sistema garante que um serviço que exige conferência não seja entregue antes de ser aprovado?',
+      a: 'Na Máquina de Estados (Figura 5) e no UC09, o sistema bloqueia a transição para Pronta para retirada e impede o registro de entrega enquanto não houver parecer de aprovação registrado pelo Conferente no UC08, conforme a RN05. Se reprovado, retorna obrigatoriamente para correção com justificativa (RN06 e RN16).',
+      ref: 'Figura 5 · UC08 · UC09 · RN05 · RN06 · RN16'
+    },
+    {
+      id: 10, cat: 'Modelagem e Regras', who: 'Enzo',
+      q: 'O que acontece se o cartório mudar o prazo ou a exigência de conferência de um serviço que já tem pedidos em andamento?',
+      a: 'A Regra de Negócio RN18 e o RF29 determinam o versionamento dos tipos de serviço: novas regras passam a valer apenas para solicitações futuras, preservando integralmente os prazos e condições vigentes no momento em que os pedidos antigos foram protocolados.',
+      ref: 'RF29 · UC18 · RN18'
+    },
+    {
+      id: 11, cat: 'Modelagem e Regras', who: 'Enzo',
+      q: 'Uma solicitação cancelada ou encerrada pode ser reaberta ou excluída do banco?',
+      a: 'Não. Tanto Encerrada quanto Cancelada são estados terminais irreversíveis na Figura 5. Além disso, a RN11 e a RN12 exigem a preservação dos registros obrigatórios e do histórico de movimentações, impedindo exclusões que comprometam auditoria ou retenção legal.',
+      ref: 'Figura 5 · RN10 · RN11 · RN12 · RN14'
+    },
+    {
+      id: 12, cat: 'Modelagem e Regras', who: 'Enzo',
+      q: 'O que acontece quando falta um documento depois que a solicitação já está em execução?',
+      a: 'O Escrevente registra uma pendência com justificativa obrigatória (RF11 e RN09), movendo o pedido para o estado Pendente. Quando o cidadão apresenta a documentação complementar, o Escrevente registra a regularização documentada no UC19 (RF30 e RN17) e o pedido retoma o fluxo.',
+      ref: 'RF11 · RF30 · UC19 · RN09 · RN17'
+    },
+    {
+      id: 13, cat: 'Segurança, LGPD e Testes', who: 'Enzo',
+      q: 'Como o SGSC protege a privacidade do cidadão no portal online e nas notificações (LGPD)?',
+      a: 'Em quatro camadas: comunicação cifrada via HTTPS (RNF01), autorização verificada no servidor garantindo que o cliente só veja os próprios pedidos (RNF03 e RN04), minimização de dados conforme a LGPD (RNF04) e envio de notificações (UC14) apenas com o aviso de andamento, sem expor dados pessoais sensíveis na mensagem.',
+      ref: 'RNF01 · RNF03 · RNF04 · RN04 · UC14'
+    },
+    {
+      id: 14, cat: 'Segurança, LGPD e Testes', who: 'Enzo',
+      q: 'Por que exigir autenticação multifator (MFA) apenas para contas privilegiadas e não para todos os cidadãos?',
+      a: 'Para equilibrar segurança e acessibilidade: contas de Administrador e Oficial concentram gestão de permissões, auditoria, backups e cancelamentos (alto risco), por isso exigem MFA obrigatório (RNF16). Para o cidadão, garantimos ativação verificada e tokens de uso único com validade limitada (RF26, RF27, RNF18) sem criar barreira de uso.',
+      ref: 'RNF16 · RNF18 · RF26 · RF27'
+    },
+    {
+      id: 15, cat: 'Segurança, LGPD e Testes', who: 'Enzo',
+      q: 'Como vocês garantem que os logs de auditoria não sejam adulterados nem por um administrador?',
+      a: 'O RNF13 exige proteção explícita dos logs contra alteração e exclusão não autorizadas (armazenamento imutável/append-only e controle restrito de leitura via UC12), registrando data, hora e responsável de cada movimentação relevante (RF22 e RN07).',
+      ref: 'RF22 · RNF13 · RN07 · UC12'
+    },
+    {
+      id: 16, cat: 'Segurança, LGPD e Testes', who: 'Enzo',
+      q: 'Por que existem 60 casos de teste se há 30 RF, 18 RNF e 18 RN (66 itens)?',
+      a: 'Os 60 casos de teste cobrem 100% da especificação sem redundância: CT01 a CT30 validam individualmente os 30 RF, CT31 a CT48 validam os 18 RNF, e CT49 a CT60 validam as Regras de Negócio em cenários dedicados — enquanto regras acopladas a fluxos específicos também são verificadas em conjunto nos testes de RF/RNF, garantindo cobertura integral (CS06).',
+      ref: 'CS06 · CT01–CT60 · Seção 6'
+    },
+    {
+      id: 17, cat: 'Gestão e Conclusão', who: 'Enzo',
+      q: 'Por que o documento está na versão 2.1.0 e como funciona a gestão de mudanças?',
+      a: 'A numeração semântica registra a evolução controlada desde o rascunho inicial (0.1.0), passando pela primeira especificação completa (1.0.0), pela incorporação dos requisitos de consolidação e segurança (2.0.0) até o refinamento final de rastreabilidade (2.1.0). Novas alterações seguem análise de impacto na matriz RB→RF/RNF/RN→UC→CT antes de atualizar a baseline.',
+      ref: 'Slide 20 · Seção 6 · ERS-SGSC-001 v2.1.0'
+    },
+    {
+      id: 18, cat: 'Gestão e Conclusão', who: 'Diego',
+      q: 'Qual seria o primeiro passo prático se o Ofício aprovasse o desenvolvimento amanhã?',
+      a: 'Validar a prototipação navegável das 10 telas (IU01–IU10) com a equipe do cartório, iniciar a implementação do MVP priorizando os 27 RF Must e 13 RNF Must em arquitetura modular (RNF11), e executar a bateria completa dos 60 casos de teste (CT01–CT60) em homologação antes da entrada em produção.',
+      ref: 'Slide 21 · Seção 7 · Conclusão'
+    }
+  ];
+
+  // Consolidated 102 IDs for Consulta Rápida
+  const LOOKUP_ITEMS = [
+    // RF01-RF30
+    ['RF01', 'RF · Cadastro', 'Cadastrar clientes', 'RB01 · UC03 · CT01 · Must'],
+    ['RF02', 'RF · Cadastro', 'Atualizar cadastro', 'RB02 · UC03 · CT02 · Must'],
+    ['RF03', 'RF · Cadastro', 'Registrar solicitação vinculada a cliente e tipo', 'RB03, RB05 · UC04 · CT03 · Must'],
+    ['RF04', 'RF · Cadastro', 'Gerar protocolo único automaticamente', 'RB04 · UC05 · CT04 · Must'],
+    ['RF05', 'RF · Cadastro', 'Controlar documentos exigidos e recebidos', 'RB06 · UC04 · CT05 · Must'],
+    ['RF06', 'RF · Distribuição', 'Consultar solicitações por funcionários autorizados', 'RB07 · UC04 · CT06 · Must'],
+    ['RF07', 'RF · Distribuição', 'Distribuir tarefas a funcionários', 'RB08 · UC06 · CT07 · Must'],
+    ['RF08', 'RF · Distribuição', 'Gerenciar prioridades', 'RB09 · UC06 · CT08 · Should'],
+    ['RF09', 'RF · Distribuição', 'Controlar prazos e identificar atrasos', 'RB10, RB25 · UC06 · CT09 · Must'],
+    ['RF10', 'RF · Distribuição', 'Atualizar situação da solicitação', 'RB11 · UC07 · CT10 · Must'],
+    ['RF11', 'RF · Distribuição', 'Registrar pendências com motivo', 'RB12 · UC07 · CT11 · Must'],
+    ['RF12', 'RF · Portal', 'Permitir consulta online das próprias solicitações', 'RB13, RB16 · UC02 · CT12 · Must'],
+    ['RF13', 'RF · Portal', 'Notificar alterações relevantes e disponibilidade', 'RB14, RB15 · UC14 · CT13 · Should'],
+    ['RF14', 'RF · Conferência', 'Encaminhar para conferência quando exigida', 'RB17 · UC07 · CT14 · Must'],
+    ['RF15', 'RF · Conferência', 'Registrar resultado, responsável, data e observações da conferência', 'RB18, RB20 · UC08 · CT15 · Must'],
+    ['RF16', 'RF · Conferência', 'Devolver serviços reprovados para correção', 'RB19 · UC08 · CT16 · Must'],
+    ['RF17', 'RF · Conferência', 'Registrar entrega ou despacho', 'RB21 · UC09 · CT17 · Must'],
+    ['RF18', 'RF · Conferência', 'Encerrar solicitação após entrega ou despacho', 'RB22 · UC09 · CT18 · Must'],
+    ['RF19', 'RF · Gestão', 'Gerar relatórios e indicadores de produtividade', 'RB23, RB24 · UC10 · CT19 · Could'],
+    ['RF20', 'RF · Gestão', 'Autenticar usuários individualmente', 'RB26 · UC01 · CT20 · Must'],
+    ['RF21', 'RF · Gestão', 'Gerenciar usuários, perfis e permissões', 'RB27, RB28 · UC11 · CT21 · Must'],
+    ['RF22', 'RF · Gestão', 'Registrar operações relevantes para auditoria', 'RB29 · UC12 · CT22 · Must'],
+    ['RF23', 'RF · Gestão', 'Executar backups periódicos', 'RB30 · UC13 · CT23 · Must'],
+    ['RF24', 'RF · Gestão', 'Restaurar dados de backup válido', 'RB31 · UC13 · CT24 · Must'],
+    ['RF25', 'RF · Portal', 'Registrar histórico de movimentações', 'RB39 · UC02 · CT25 · Must'],
+    ['RF26', 'RF · Consolidação', 'Ativar conta após verificação de identidade', 'Revisão · UC15 · CT26 · Must'],
+    ['RF27', 'RF · Consolidação', 'Recuperar senha mediante token seguro', 'Revisão · UC16 · CT27 · Must'],
+    ['RF28', 'RF · Consolidação', 'Cancelar solicitação elegível com justificativa', 'Revisão · UC17 · CT28 · Must'],
+    ['RF29', 'RF · Consolidação', 'Configurar tipos de serviço com versionamento', 'Revisão · UC18 · CT29 · Must'],
+    ['RF30', 'RF · Consolidação', 'Registrar regularização de pendências', 'Revisão · UC19 · CT30 · Must'],
+    // RNF01-RNF18
+    ['RNF01', 'RNF · Segurança', 'Usar HTTPS em toda comunicação externa', 'RB32 · Todos · CT31 · Must'],
+    ['RNF02', 'RNF · Segurança', 'Armazenar senhas com hash seguro e salt individual', 'RB32 · UC01, UC15, UC16 · CT32 · Must'],
+    ['RNF03', 'RNF · Segurança', 'Verificar autorização no servidor em operações restritas', 'RB28 · Operações restritas · CT33 · Must'],
+    ['RNF04', 'RNF · Conformidade', 'Proteger dados pessoais conforme LGPD e finalidade definida', 'RB32, RB40 · CT34 · Must'],
+    ['RNF05', 'RNF · Usabilidade', 'Permitir que 85% dos participantes concluam tarefas essenciais sem auxílio', 'RB33 · UC01–04, UC06–09 · CT35 · Should'],
+    ['RNF06', 'RNF · Usabilidade', 'Suportar versões estáveis definidas de Chrome, Edge e Firefox', 'RB34 · Todos · CT36 · Should'],
+    ['RNF07', 'RNF · Desempenho', 'Responder a 95% das consultas comuns em até 2 s sob 50 usuários simultâneos', 'RB35 · UC02, UC04, UC06, UC10 · CT37 · Should'],
+    ['RNF08', 'RNF · Desempenho', 'Disponibilidade mensal mínima de 99,5% no período acordado', 'RB36 · Todos · CT38 · Should'],
+    ['RNF09', 'RNF · Continuidade', 'Executar backup em intervalos máximos de 24 h', 'RB30 · UC13 · CT39 · Must'],
+    ['RNF10', 'RNF · Continuidade', 'Restaurar serviço em até 4 h no cenário definido', 'RB31 · UC13 · CT40 · Must'],
+    ['RNF11', 'RNF · Manutenção', 'Manter arquitetura modular e documentação atualizada por versão', 'RB37 · Todos · CT41 · Should'],
+    ['RNF12', 'RNF · Manutenção', 'Garantir integridade por restrições e transações', 'RB38 · Operações transacionais · CT42 · Must'],
+    ['RNF13', 'RNF · Segurança', 'Proteger logs contra alterações e exclusões não autorizadas', 'RB29 · UC12 · CT43 · Must'],
+    ['RNF14', 'RNF · Usabilidade', 'Atender critérios aplicáveis WCAG 2.2 AA (W3C, 2023)', 'RB33 · Todos · CT44 · Must'],
+    ['RNF15', 'RNF · Conformidade', 'Respeitar exigências legais registrais aplicáveis', 'RB40 · Fluxo operacional · CT45 · Must'],
+    ['RNF16', 'RNF · Segurança', 'Exigir autenticação multifator para contas privilegiadas', 'Revisão · UC01, UC11, UC13 · CT46 · Must'],
+    ['RNF17', 'RNF · Continuidade', 'Proteger backups por criptografia e acesso restrito', 'Revisão · UC13 · CT47 · Must'],
+    ['RNF18', 'RNF · Segurança', 'Utilizar tokens de ativação e recuperação de uso único e validade limitada', 'Revisão · UC15, UC16 · CT48 · Must'],
+    // RN01-RN18
+    ['RN01', 'RN · Protocolo', 'Protocolo único e não reutilizável', 'Vinculada a RF04 · UC05 · CS01'],
+    ['RN02', 'RN · Protocolo', 'Solicitação vinculada a cliente e tipo', 'Vinculada a RF03 · UC04'],
+    ['RN03', 'RN · Acesso', 'Operações administrativas restritas a autorizados', 'Vinculada a RF21 · RNF03 · CS05'],
+    ['RN04', 'RN · Acesso', 'Cliente consulta apenas suas próprias solicitações', 'Vinculada a RF12 · UC02 · LGPD'],
+    ['RN05', 'RN · Conferência', 'Conferência exigida deve ser aprovada antes da liberação', 'Vinculada a RF14, RF15 · UC08, UC09'],
+    ['RN06', 'RN · Conferência', 'Reprovação retorna para correção', 'Vinculada a RF16 · UC08'],
+    ['RN07', 'RN · Histórico', 'Movimentações registram data, hora e responsável', 'Vinculada a RF22, RF25 · UC12'],
+    ['RN08', 'RN · Execução', 'Distribuição considera prazos e prioridades', 'Vinculada a RF07–RF09 · UC06'],
+    ['RN09', 'RN · Execução', 'Pendência exige justificativa', 'Vinculada a RF11 · UC07'],
+    ['RN10', 'RN · Histórico', 'Encerramento bem-sucedido somente após entrega ou despacho', 'Vinculada a RF17, RF18 · UC09'],
+    ['RN11', 'RN · Histórico', 'Preservar registros obrigatórios', 'Integridade legal e auditoria'],
+    ['RN12', 'RN · Acesso', 'Alteração e exclusão respeitam permissões e retenção legal', 'Vinculada a RNF03, RNF15'],
+    ['RN13', 'RN · Ciclo de vida', 'Ativação exige verificação de identidade', 'Vinculada a RF26 · UC15'],
+    ['RN14', 'RN · Ciclo de vida', 'Cancelamento exige justificativa e autorização', 'Vinculada a RF28 · UC17'],
+    ['RN15', 'RN · Execução', 'Execução exige atribuição formal', 'Vinculada a RF07, RF10 · UC06, UC07'],
+    ['RN16', 'RN · Conferência', 'Reprovação exige justificativa', 'Vinculada a RF15, RF16 · UC08'],
+    ['RN17', 'RN · Ciclo de vida', 'Regularização deve ser documentada', 'Vinculada a RF30 · UC19'],
+    ['RN18', 'RN · Ciclo de vida', 'Alteração de tipo de serviço preserva condições históricas', 'Vinculada a RF29 · UC18'],
+    // UC01-UC19
+    ['UC01', 'UC · Acesso', 'Autenticar usuário', 'Ator: Todos (6 perfis)'],
+    ['UC02', 'UC · Solicitação', 'Acompanhar solicitação', 'Ator: Cliente · Portal IU09'],
+    ['UC03', 'UC · Solicitação', 'Cadastrar cliente', 'Ator: Atendente · Tela IU03'],
+    ['UC04', 'UC · Solicitação', 'Registrar solicitação (inclui UC05)', 'Ator: Atendente · Tela IU04'],
+    ['UC05', 'UC · Solicitação', 'Gerar protocolo único na mesma transação', 'Incluído em UC04 · RN01'],
+    ['UC06', 'UC · Operação', 'Distribuir tarefas', 'Ator: Oficial · Tela IU05'],
+    ['UC07', 'UC · Operação', 'Executar serviço', 'Ator: Escrevente · Tela IU06'],
+    ['UC08', 'UC · Operação', 'Conferir serviço', 'Ator: Conferente · Tela IU07'],
+    ['UC09', 'UC · Operação', 'Registrar entrega e encerrar', 'Ator: Atendente · Tela IU08'],
+    ['UC10', 'UC · Gestão', 'Gerar relatórios e indicadores', 'Ator: Oficial · Tela IU02'],
+    ['UC11', 'UC · Gestão', 'Gerenciar usuários e permissões', 'Ator: Administrador · Tela IU10'],
+    ['UC12', 'UC · Gestão', 'Consultar auditoria', 'Ator: Administrador / Oficial · IU10'],
+    ['UC13', 'UC · Gestão', 'Gerenciar backups e restauração', 'Ator: Administrador · Tela IU10'],
+    ['UC14', 'UC · Operação', 'Notificar cliente sem dados sensíveis', 'Ator: Cliente / Serviço de notificações'],
+    ['UC15', 'UC · Acesso', 'Ativar conta após verificação de identidade', 'Ator: Cliente · RNF18'],
+    ['UC16', 'UC · Acesso', 'Recuperar senha mediante token único', 'Ator: Todos (6 perfis) · RNF18'],
+    ['UC17', 'UC · Solicitação', 'Cancelar solicitação elegível com justificativa', 'Ator: Oficial · RN14'],
+    ['UC18', 'UC · Gestão', 'Configurar tipos de serviço com versionamento', 'Ator: Oficial · RN18'],
+    ['UC19', 'UC · Operação', 'Regularizar pendência documentada', 'Ator: Escrevente · RN17'],
+    // IU01-IU10
+    ['IU01', 'IU · Interface', 'Login (usuário, senha, recuperação, MFA quando exigido)', 'UC01, UC15, UC16'],
+    ['IU02', 'IU · Interface', 'Painel interno (fila, atrasos, filtros e indicadores)', 'UC06, UC10'],
+    ['IU03', 'IU · Interface', 'Cadastro de cliente (nome, documento, contato)', 'UC03 · RF01, RF02'],
+    ['IU04', 'IU · Interface', 'Solicitação (cliente, tipo, documentos, registrar)', 'UC04, UC05 · RF03–RF05'],
+    ['IU05', 'IU · Interface', 'Tarefas (responsável, prioridade, prazo, atribuir)', 'UC06 · RF07–RF09'],
+    ['IU06', 'IU · Interface', 'Execução (andamento, pendências, encaminhar)', 'UC07, UC19 · RF10, RF11, RF14'],
+    ['IU07', 'IU · Interface', 'Conferência (parecer, justificativa, aprovar ou devolver)', 'UC08 · RF15, RF16'],
+    ['IU08', 'IU · Interface', 'Entrega (protocolo, recebedor, registrar despacho)', 'UC09 · RF17, RF18'],
+    ['IU09', 'IU · Interface', 'Portal do cidadão (pedidos próprios, histórico, notificações)', 'UC02, UC14 · RF12, RF25'],
+    ['IU10', 'IU · Interface', 'Administração (usuários, perfis, auditoria, backups)', 'UC11–UC13 · RF21–RF24'],
+    // CS01-CS07
+    ['CS01', 'CS · Meta', 'Protocolos 100% únicos', 'RF04 · RN01 · CT04, CT60'],
+    ['CS02', 'CS · Meta', 'Redução do tempo médio de atendimento', 'RF07–RF09 · RNF07'],
+    ['CS03', 'CS · Meta', 'Redução do retrabalho', 'RF05, RF11, RF14–RF16'],
+    ['CS04', 'CS · Meta', 'Acompanhamento online pelo cliente', 'RF12, RF13 · IU09 · UC02'],
+    ['CS05', 'CS · Meta', 'Operações restritas protegidas por permissão', 'RF20–RF21 · RNF03 · RN03'],
+    ['CS06', 'CS · Meta', 'Todos os requisitos associados a casos de teste', '60 CTs rastreados (CT01–CT60)'],
+    ['CS07', 'CS · Meta', 'Satisfação dos usuários', 'RNF05 (85%) · WCAG 2.2 AA']
+  ];
+
+  // App State
+  const STORAGE_KEY = 'sgsc_roteiro_studied_v1';
+  const loadStudied = () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return new Set();
+      return new Set(JSON.parse(raw));
+    } catch {
+      return new Set();
+    }
+  };
+  const saveStudied = (set) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+    } catch { /* ignore storage errors */ }
+  };
+
+  const state = {
+    activePage: 'overview',
+    presenterFilter: 'all',
+    selectedSlide: 1,
+    roteiroSearch: '',
+    studied: loadStudied(),
+    glossaryCat: 'all',
+    glossarySearch: '',
+    qaCat: 'all',
+    qaSearch: '',
+    openQAs: new Set(),
+    spotlightQA: null,
+    spotlightRevealed: false,
+    lookupType: 'all',
+    lookupSearch: '',
+    timerBaseSec: 300,
+    timerRemainingSec: 300,
+    timerRunning: false,
+    timerInterval: null
+  };
+
+  const escapeHtml = (str) => String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  // Navigation
+  const switchPage = (pageId) => {
+    state.activePage = pageId;
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.page === pageId);
+    });
+    document.querySelectorAll('.page-section').forEach(sec => {
+      sec.classList.toggle('active', sec.id === 'page-' + pageId);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchPage(btn.dataset.page));
+  });
+  document.getElementById('btnHome').addEventListener('click', () => switchPage('overview'));
+
+  // Page 1: Presenter Cards
+  const renderOverview = () => {
+    const container = document.getElementById('presenterCards');
+    container.innerHTML = Object.values(PRESENTERS).map(p => {
+      const done = p.slides.filter(n => state.studied.has(n)).length;
+      const pct = Math.round((done / p.slides.length) * 100);
+      return `
+        <div class="presenter-card ${p.cardClass}">
+          <div class="p-top">
+            <span class="p-tag ${p.tagClass}">${p.range}</span>
+            <span style="font-size:12px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;">7 slides · ~5 min</span>
+          </div>
+          <div class="p-name">${p.name}</div>
+          <div style="font-size:13px;font-weight:600;color:var(--ink);">${p.theme}</div>
+          <p class="p-scope">${p.desc}</p>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Ensaio revisado</span><span>${done}/7 (${pct}%)</span></div>
+            <div class="progress-bar"><div class="progress-fill ${p.fillClass}" style="width:${pct}%"></div></div>
+          </div>
+          <button type="button" class="btn btn-soft" data-open-presenter="${p.id}">Abrir roteiro de ${p.short} →</button>
+        </div>
+      `;
+    }).join('');
+
+    container.querySelectorAll('[data-open-presenter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.openPresenter;
+        state.presenterFilter = pid;
+        state.selectedSlide = PRESENTERS[pid].slides[0];
+        state.roteiroSearch = '';
+        document.getElementById('roteiroSearch').value = '';
+        syncRoteiroPills();
+        renderRoteiro();
+        switchPage('roteiro');
+      });
+    });
+  };
+
+  // Timer Logic
+  const formatTime = (sec) => {
+    const abs = Math.abs(sec);
+    const m = String(Math.floor(abs / 60)).padStart(2, '0');
+    const s = String(abs % 60).padStart(2, '0');
+    return (sec < 0 ? '-' : '') + `${m}:${s}`;
+  };
+
+  const renderTimer = () => {
+    const disp = document.getElementById('timerDisplay');
+    const toggle = document.getElementById('btnTimerToggle');
+    const status = document.getElementById('timerStatus');
+    disp.textContent = formatTime(state.timerRemainingSec);
+    disp.classList.toggle('overtime', state.timerRemainingSec < 0);
+    toggle.textContent = state.timerRunning ? 'Pausar' : 'Iniciar';
+    if (state.timerRemainingSec < 0) {
+      status.textContent = 'Tempo excedido — acelere para a transição de bastão.';
+    } else if (state.timerRunning) {
+      status.textContent = 'Ensaio em andamento...';
+    } else {
+      status.textContent = state.timerBaseSec === 300
+        ? 'Modo selecionado: 5 min por integrante (7 slides)'
+        : 'Modo selecionado: 15 min para apresentação completa (21 slides)';
+    }
+  };
+
+  const stopTimer = () => {
+    if (state.timerInterval) {
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+    }
+    state.timerRunning = false;
+  };
+
+  document.getElementById('btnTimerToggle').addEventListener('click', () => {
+    if (state.timerRunning) {
+      stopTimer();
+    } else {
+      stopTimer();
+      state.timerRunning = true;
+      state.timerInterval = setInterval(() => {
+        state.timerRemainingSec -= 1;
+        renderTimer();
+      }, 1000);
+    }
+    renderTimer();
+  });
+
+  document.getElementById('btnTimerReset').addEventListener('click', () => {
+    stopTimer();
+    state.timerRemainingSec = state.timerBaseSec;
+    renderTimer();
+  });
+
+  document.querySelectorAll('[data-timer-min]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopTimer();
+      const mins = Number(btn.dataset.timerMin);
+      state.timerBaseSec = mins * 60;
+      state.timerRemainingSec = mins * 60;
+      document.querySelectorAll('[data-timer-min]').forEach(b => b.classList.toggle('active', b === btn));
+      renderTimer();
+    });
+  });
+
+  // Page 2: Roteiro 21 Slides
+  const syncRoteiroPills = () => {
+    document.querySelectorAll('#roteiroFilterPills .pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.presenter === state.presenterFilter);
+    });
+  };
+
+  const getFilteredSlides = () => {
+    const q = state.roteiroSearch.trim().toLowerCase();
+    return SLIDES_DATA.filter(s => {
+      if (state.presenterFilter !== 'all' && s.presenter !== state.presenterFilter) return false;
+      if (!q) return true;
+      const hay = [
+        'slide ' + s.num, String(s.num).padStart(2, '0'), s.title, s.section, s.speech,
+        s.decisions.join(' '), s.terms.map(t => t.code + ' ' + t.desc).join(' '),
+        PRESENTERS[s.presenter].name
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  };
+
+  const renderRoteiro = () => {
+    const filtered = getFilteredSlides();
+    const listEl = document.getElementById('slideList');
+    const detailEl = document.getElementById('slideDetail');
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="empty-state">Nenhum slide encontrado para esse filtro.</div>';
+      detailEl.innerHTML = '<div class="empty-state">Ajuste a busca ou selecione outro integrante.</div>';
+      return;
+    }
+
+    if (!filtered.some(s => s.num === state.selectedSlide)) {
+      state.selectedSlide = filtered[0].num;
+    }
+
+    listEl.innerHTML = filtered.map(s => {
+      const p = PRESENTERS[s.presenter];
+      const active = s.num === state.selectedSlide;
+      const studied = state.studied.has(s.num);
+      return `
+        <button type="button" class="slide-item ${active ? 'active' : ''}" data-slide-num="${s.num}">
+          <span class="s-num ${p.tagClass}">${String(s.num).padStart(2, '0')}</span>
+          <span class="s-info">
+            <div class="s-title">${escapeHtml(s.title)}</div>
+            <div class="s-meta">${p.short} · ${escapeHtml(s.section)} · ${s.duration}</div>
+          </span>
+          ${studied ? '<span class="s-check" title="Revisado">✓</span>' : ''}
+        </button>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('[data-slide-num]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedSlide = Number(btn.dataset.slideNum);
+        renderRoteiro();
+      });
+    });
+
+    const curIdx = filtered.findIndex(s => s.num === state.selectedSlide);
+    const s = filtered[curIdx];
+    const p = PRESENTERS[s.presenter];
+    const isStudied = state.studied.has(s.num);
+
+    detailEl.innerHTML = `
+      <div class="detail-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="p-tag ${p.tagClass}">Slide ${String(s.num).padStart(2, '0')} · ${p.short}</span>
+            <span style="font-size:12px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;">${escapeHtml(s.section)} · ~${s.duration}</span>
+          </div>
+          <h3 class="detail-title">${escapeHtml(s.title)}</h3>
+        </div>
+        <button type="button" class="btn ${isStudied ? 'btn-primary' : ''}" id="btnToggleStudied">
+          ${isStudied ? '✓ Revisado' : 'Marcar como revisado'}
+        </button>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-block-title">Resumo e fala sugerida (${p.name})</div>
+        <div class="speech-box">${escapeHtml(s.speech)}</div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-block-title">Decisões de projeto e justificativas</div>
+        <ul class="decision-list">
+          ${s.decisions.map(d => `<li>${d}</li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-block-title">Nomenclaturas e siglas deste slide</div>
+        <div class="terms-grid">
+          ${s.terms.map(t => `
+            <div class="term-chip">
+              <div class="term-chip-code">${escapeHtml(t.code)}</div>
+              <div class="term-chip-desc">${escapeHtml(t.desc)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-block-title">Transição e passagem de bastão</div>
+        <div class="handoff-box">${escapeHtml(s.transition)}</div>
+      </div>
+
+      <div class="detail-footer">
+        <button type="button" class="btn" id="btnPrevSlide" ${curIdx <= 0 ? 'disabled' : ''}>← Slide anterior</button>
+        <span style="font-size:12px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;">
+          Exibindo ${curIdx + 1} de ${filtered.length} no filtro
+        </span>
+        <button type="button" class="btn btn-primary" id="btnNextSlide" ${curIdx >= filtered.length - 1 ? 'disabled' : ''}>Próximo slide →</button>
+      </div>
+    `;
+
+    document.getElementById('btnToggleStudied').addEventListener('click', () => {
+      if (state.studied.has(s.num)) state.studied.delete(s.num);
+      else state.studied.add(s.num);
+      saveStudied(state.studied);
+      renderRoteiro();
+      renderOverview();
+    });
+
+    document.getElementById('btnPrevSlide').addEventListener('click', () => {
+      if (curIdx > 0) {
+        state.selectedSlide = filtered[curIdx - 1].num;
+        renderRoteiro();
+      }
+    });
+
+    document.getElementById('btnNextSlide').addEventListener('click', () => {
+      if (curIdx < filtered.length - 1) {
+        state.selectedSlide = filtered[curIdx + 1].num;
+        renderRoteiro();
+      }
+    });
+  };
+
+  document.querySelectorAll('#roteiroFilterPills .pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.presenterFilter = btn.dataset.presenter;
+      syncRoteiroPills();
+      renderRoteiro();
+    });
+  });
+
+  document.getElementById('roteiroSearch').addEventListener('input', (e) => {
+    state.roteiroSearch = e.target.value;
+    renderRoteiro();
+  });
+
+  // Page 3: Glossário
+  const renderGlossary = () => {
+    const q = state.glossarySearch.trim().toLowerCase();
+    const items = GLOSSARY_DATA.filter(g => {
+      if (state.glossaryCat !== 'all' && g.cat !== state.glossaryCat) return false;
+      if (!q) return true;
+      return (g.code + ' ' + g.full + ' ' + g.def + ' ' + g.ex + ' ' + g.cat).toLowerCase().includes(q);
+    });
+
+    const grid = document.getElementById('glossaryGrid');
+    if (!items.length) {
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Nenhum termo encontrado.</div>';
+      return;
+    }
+
+    grid.innerHTML = items.map(g => `
+      <div class="glossary-card">
+        <div class="g-head">
+          <span class="g-code">${escapeHtml(g.code)}</span>
+          <span class="g-cat">${escapeHtml(g.cat)}</span>
+        </div>
+        <div class="g-full">${escapeHtml(g.full)}</div>
+        <div class="g-def">${escapeHtml(g.def)}</div>
+        <div class="g-ex">${escapeHtml(g.ex)}</div>
+      </div>
+    `).join('');
+  };
+
+  document.querySelectorAll('#glossaryFilterPills .pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.glossaryCat = btn.dataset.gcat;
+      document.querySelectorAll('#glossaryFilterPills .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderGlossary();
+    });
+  });
+
+  document.getElementById('glossarySearch').addEventListener('input', (e) => {
+    state.glossarySearch = e.target.value;
+    renderGlossary();
+  });
+
+  // Page 4: Banca & Perguntas (Q&A)
+  const presenterTagForName = (name) => {
+    if (name === 'Diego') return 'tag-diego';
+    if (name === 'Gabriel') return 'tag-gabriel';
+    return 'tag-enzo';
+  };
+
+  const renderSpotlight = () => {
+    const el = document.getElementById('qaSpotlight');
+    if (!state.spotlightQA) {
+      el.innerHTML = '';
+      return;
+    }
+    const q = state.spotlightQA;
+    el.innerHTML = `
+      <div class="spotlight-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="kicker" style="margin:0;">Modo Banca · Pergunta sorteada</span>
+            <span class="p-tag ${presenterTagForName(q.who)}">Responde: ${q.who}</span>
+          </div>
+          <button type="button" class="btn" id="btnCloseSpotlight">Fechar</button>
+        </div>
+        <div style="font-family:'Newsreader',Georgia,serif;font-size:21px;font-weight:600;margin-bottom:14px;color:var(--ink);">
+          “${escapeHtml(q.q)}”
+        </div>
+        ${state.spotlightRevealed ? `
+          <div class="speech-box" style="margin-bottom:10px;">${escapeHtml(q.a)}</div>
+          <span class="qa-ref">${escapeHtml(q.ref)}</span>
+        ` : `
+          <button type="button" class="btn btn-primary" id="btnRevealSpotlight">Revelar resposta recomendada</button>
+        `}
+      </div>
+    `;
+    document.getElementById('btnCloseSpotlight').addEventListener('click', () => {
+      state.spotlightQA = null;
+      renderSpotlight();
+    });
+    const revBtn = document.getElementById('btnRevealSpotlight');
+    if (revBtn) {
+      revBtn.addEventListener('click', () => {
+        state.spotlightRevealed = true;
+        renderSpotlight();
+      });
+    }
+  };
+
+  const renderQA = () => {
+    const q = state.qaSearch.trim().toLowerCase();
+    const items = QA_DATA.filter(item => {
+      if (state.qaCat !== 'all' && item.cat !== state.qaCat) return false;
+      if (!q) return true;
+      return (item.q + ' ' + item.a + ' ' + item.ref + ' ' + item.who + ' ' + item.cat).toLowerCase().includes(q);
+    });
+
+    const list = document.getElementById('qaList');
+    if (!items.length) {
+      list.innerHTML = '<div class="empty-state">Nenhuma pergunta encontrada para esse filtro.</div>';
+      return;
+    }
+
+    list.innerHTML = items.map(item => {
+      const open = state.openQAs.has(item.id);
+      return `
+        <div class="qa-card ${open ? 'open' : ''}">
+          <button type="button" class="qa-trigger" data-qa-id="${item.id}" aria-expanded="${open}">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap;">
+                <span class="p-tag ${presenterTagForName(item.who)}">Responde: ${item.who}</span>
+                <span class="g-cat">${escapeHtml(item.cat)}</span>
+              </div>
+              <div class="qa-q">${escapeHtml(item.q)}</div>
+            </div>
+            <span style="font-size:18px;color:var(--ink-soft);flex-shrink:0;">${open ? '−' : '+'}</span>
+          </button>
+          <div class="qa-body">
+            <div class="qa-ans">${escapeHtml(item.a)}</div>
+            <span class="qa-ref">Base no TCD: ${escapeHtml(item.ref)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    list.querySelectorAll('[data-qa-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.qaId);
+        if (state.openQAs.has(id)) state.openQAs.delete(id);
+        else state.openQAs.add(id);
+        renderQA();
+      });
+    });
+  };
+
+  document.getElementById('btnRandomQA').addEventListener('click', () => {
+    const pool = QA_DATA.filter(x => !state.spotlightQA || x.id !== state.spotlightQA.id);
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    state.spotlightQA = pick;
+    state.spotlightRevealed = false;
+    renderSpotlight();
+  });
+
+  document.querySelectorAll('#qaFilterPills .pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.qaCat = btn.dataset.qcat;
+      document.querySelectorAll('#qaFilterPills .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderQA();
+    });
+  });
+
+  document.getElementById('qaSearch').addEventListener('input', (e) => {
+    state.qaSearch = e.target.value;
+    renderQA();
+  });
+
+  // Page 5: Consulta Rápida de IDs
+  const renderLookup = () => {
+    const q = state.lookupSearch.trim().toLowerCase();
+    const items = LOOKUP_ITEMS.filter(([code, type, desc, ref]) => {
+      if (state.lookupType !== 'all' && !code.startsWith(state.lookupType)) return false;
+      if (state.lookupType === 'RF' && code.startsWith('RNF')) return false;
+      if (state.lookupType === 'RN' && code.startsWith('RNF')) return false;
+      if (!q) return true;
+      return (code + ' ' + type + ' ' + desc + ' ' + ref).toLowerCase().includes(q);
+    });
+
+    const tbody = document.getElementById('lookupTbody');
+    if (!items.length) {
+      tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Nenhum identificador encontrado.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = items.map(([code, type, desc, ref]) => `
+      <tr>
+        <td><span class="code-badge">${escapeHtml(code)}</span></td>
+        <td style="color:var(--ink-muted);font-size:12.5px;">${escapeHtml(type)}</td>
+        <td>${escapeHtml(desc)}</td>
+        <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-muted);">${escapeHtml(ref)}</td>
+      </tr>
+    `).join('');
+  };
+
+  document.querySelectorAll('#lookupFilterPills .pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.lookupType = btn.dataset.ltype;
+      document.querySelectorAll('#lookupFilterPills .pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderLookup();
+    });
+  });
+
+  document.getElementById('lookupSearch').addEventListener('input', (e) => {
+    state.lookupSearch = e.target.value;
+    renderLookup();
+  });
+
+  // Initial Render
+  renderOverview();
+  renderTimer();
+  renderRoteiro();
+  renderGlossary();
+  renderQA();
+  renderLookup();
+})();
+</script>
+</body>
+</html>
